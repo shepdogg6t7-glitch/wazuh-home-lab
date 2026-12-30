@@ -1,6 +1,6 @@
 # Detections
 
-Evidence from Wazuh attack tests on VM 100 (`ubuntu-server`, `192.168.0.248`).
+Evidence from Wazuh attack tests on VM 100 (`ubuntu-server`, `[PRIVATE-IP]`).
 
 ## Layout
 Each test goes in `detections/<YYYY-MM-DD>-<attack-name>/` containing:

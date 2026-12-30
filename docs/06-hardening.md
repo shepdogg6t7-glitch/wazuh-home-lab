@@ -5,7 +5,7 @@
 
 ## Goal
 
-Rotate the default Wazuh `admin` credentials (`admin` / `SecretPassword`)
+Rotate the default Wazuh `admin` credentials (`admin` / `[REDACTED-DEFAULT]`)
 to a strong, randomly-generated password. Store the new credential in
 Vaultwarden. Document the process and the three gotchas encountered.
 
@@ -16,7 +16,7 @@ Wazuh misconfiguration in the wild.
 ## Environment
 
 - Wazuh version: 4.9.0 (single-node Docker)
-- New password: [REDACTED; keep generated value in password manager]
+- New password: `[REDACTED]` (keep generated value in password manager)
 - Password storage: Vaultwarden (Project #3)
 - Security config pushed via: `securityadmin.sh` inside the Indexer container
 
@@ -37,7 +37,8 @@ sed -i "14s|.*|  hash: \"$(cat /tmp/wazuh-hash.txt)\"|" \
   config/wazuh_indexer/internal_users.yml
 
 # 4. Apply the new plaintext to docker-compose.yml (lines 24, 81)
-sed -i "s|SecretPassword|$(cat /tmp/wazuh-pass.txt)|g" docker-compose.yml
+read -rsp 'Current default Wazuh password: ' WAZUH_DEFAULT_PASSWORD; echo
+sed -i "s|${WAZUH_DEFAULT_PASSWORD}|$(cat /tmp/wazuh-pass.txt)|g" docker-compose.yml
 
 # 5. Restart the stack
 docker compose down && docker compose up -d

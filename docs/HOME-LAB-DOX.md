@@ -294,3 +294,7 @@ It intentionally excludes `wazuh_queue` because it is a transient event queue an
 - Verify release compatibility across Manager and agents.
 - Test in a disposable environment.
 - Update this document and the change log.
+
+## 16. Public Repositories
+
+The account-level index of public repositories and the scope and limits of the secret scan are documented in [`PUBLIC-REPOSITORY-INVENTORY.md`](./PUBLIC-REPOSITORY-INVENTORY.md).

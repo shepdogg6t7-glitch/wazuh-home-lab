@@ -19,6 +19,7 @@ Build a functioning home SOC to practice SIEM operations: deploy Wazuh, onboard 
 | **Documentation** | 10 milestone docs in `docs/` (pre-flight → SSH compromise detection) plus a WSL bind-mount caching gotcha |
 | **Master lab docs** | [`docs/HOME-LAB-DOX.md`](docs/HOME-LAB-DOX.md) and [`docs/HOME-LAB-INVENTORY.csv`](docs/HOME-LAB-INVENTORY.csv) |
 | **My Agents hardware profile** | [`docs/MY-AGENTS-INFRASTRUCTURE.md`](docs/MY-AGENTS-INFRASTRUCTURE.md) |
+| **Public repository index** | [`docs/PUBLIC-REPOSITORY-INVENTORY.md`](docs/PUBLIC-REPOSITORY-INVENTORY.md) |
 
 ## How I Verified It
 
@@ -37,6 +38,7 @@ Build a functioning home SOC to practice SIEM operations: deploy Wazuh, onboard 
 | Master home-lab documentation | `docs/HOME-LAB-DOX.md` |
 | Spreadsheet-compatible inventory | `docs/HOME-LAB-INVENTORY.csv` |
 | Physical systems and Proxmox VM roles | `docs/MY-AGENTS-INFRASTRUCTURE.md` |
+| Public repositories and secret-scan scope | `docs/PUBLIC-REPOSITORY-INVENTORY.md` |
 | WSL bind-mount gotcha | `docs/09-wsl-mount-gotcha.md` |
 | Screenshots | `screenshots/` (deployment, hardening, backup, agent onboarding, rules 100100/100101) |
 | Alert samples | `configs/checkpoint5-alerts-sample.json`, `configs/checkpoint6-alerts-sample.json` |
