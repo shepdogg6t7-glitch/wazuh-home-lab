@@ -1,4 +1,3 @@
-cat <<'EOF' > response.md
 # SSH Brute Force — 2026-12-29
 
 ## Test
@@ -14,5 +13,3 @@ cat <<'EOF' > response.md
 ## Response / Tuning
 - What I did:
 - False positives / tuning notes:
-EOF
-
