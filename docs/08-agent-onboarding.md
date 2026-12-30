@@ -1,4 +1,4 @@
-# 08 — First Agent Onboarding (ubuntu-agent)
+# 08 — First Agent Onboarding ([ENDPOINT-HOST])
 
 **Date:** 2026-09-28
 **Status:** ✅ Complete
@@ -19,7 +19,7 @@ This is the milestone that turns a Wazuh deployment into a functioning SOC.
 | Manager IP | 198.51.100.10 |
 | Endpoint | Ubuntu endpoint |
 | Endpoint OS | Ubuntu 22.04.5 LTS |
-| Endpoint hostname | ubuntu-agent |
+| Endpoint hostname | `[ENDPOINT-HOST]` |
 | Agent version | 4.9.0-1 (pinned to match Manager) |
 
 ## Commands
@@ -53,7 +53,7 @@ Agent appears in the Wazuh dashboard under Server management → Endpoints Summa
 
 ID	Name	Status
 000	single-node-wazuh.manager-1	Active
-001	ubuntu-agent	Active
+001 [ENDPOINT-HOST] Active
 The Overview page now shows Agents Summary: Active (1) instead of "No results."
 
 Screenshots
@@ -76,7 +76,7 @@ apt-mark hold is required to prevent future apt upgrade runs
 from pulling the agent back up and breaking the connection again.
 
 The endpoint's hostname becomes the agent name automatically. No
-extra configuration needed — naming the machine ubuntu-agent during
+extra configuration needed — naming the machine `[ENDPOINT-HOST]` during
 Ubuntu install was sufficient.
 
 Gotcha 1 — Agent Version Newer Than Manager

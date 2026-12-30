@@ -6,9 +6,9 @@
 
 **Environment:** Wazuh 4.9.0 — single-node Docker stack. Hostnames and TEST-NET-2 IP addresses below are placeholders; substitute your own local lab values.
 
-**Manager host:** `wazuh-manager` — Windows + WSL Ubuntu 22.04, Docker, IP `198.51.100.10`
+**Manager host:** `[MANAGER-HOST]` — Windows + WSL Ubuntu 22.04, Docker, IP `198.51.100.10`
 
-**Agent host:** `ubuntu-agent` — Ubuntu, IP `198.51.100.20`
+**Agent host:** `[AGENT-HOST]` — Ubuntu, IP `198.51.100.20`
 
 ## Objective
 
@@ -28,7 +28,7 @@ appears in the dashboard as rule `100100`.
 ## 1. Architecture
 
 ```text
-ubuntu-agent — 198.51.100.20                 wazuh-manager — 198.51.100.10
+[AGENT-HOST] — 198.51.100.20                 [MANAGER-HOST] — 198.51.100.10
 Ubuntu — Wazuh agent                     Windows + WSL Ubuntu 22.04
                                         Docker: single-node-wazuh.manager
 /var/log/auth.log ───── TCP 1514 ─────► /var/ossec/etc/rules/
@@ -95,7 +95,7 @@ docker exec -it single-node-wazuh.manager-1 \
 Test input:
 
 ```text
-Jan  1 00:00:00 ubuntu-agent sshd[1]: Failed password for invalid user admin from 203.0.113.66 port 51000 ssh2
+Jan  1 00:00:00 [AGENT-HOST] sshd[1]: Failed password for invalid user admin from 203.0.113.66 port 51000 ssh2
 ```
 
 The test matched parent rule `5710` (level 5), then generated custom
@@ -161,7 +161,7 @@ Sample alert:
   },
   "agent": {
     "id": "001",
-    "name": "ubuntu-agent",
+    "name": "[AGENT-HOST]",
     "ip": "198.51.100.20"
   },
   "data": {
@@ -176,7 +176,7 @@ Sample alert:
 
 In **Wazuh → Threat Hunting → Events**, the filter was set to
 `rule.id` **is** `100100`, sorted newest first. The dashboard showed
-rule `100100` at level 12 for agent `ubuntu-agent` (`198.51.100.20`), with
+rule `100100` at level 12 for agent `[AGENT-HOST]` (`198.51.100.20`), with
 the description identifying source `198.51.100.10`. Parent `5710`
 events (level 5) appeared in the same time window, showing the
 aggregation chain.
@@ -186,11 +186,11 @@ aggregation chain.
 | Issue | Resolution |
 |---|---|
 | First draft used `if_matched_sid` `5712` | Confirmed `5712` is the built-in brute-force rule; reparented to `5710` with a tighter window to make `100100` distinct. |
-| `wazuh-manager` inactive on ubuntu-agent | Confirmed with `systemctl is-active` that ubuntu-agent is agent-only; the manager runs in Docker on the wazuh-manager. |
-| SSH from ubuntu-agent to wazuh-manager reset repeatedly | Used direct keyboard and Docker access instead; SSH was not required for the checkpoint. |
+| `wazuh-manager` inactive on [AGENT-HOST] | Confirmed with `systemctl is-active` that [AGENT-HOST] is agent-only; the manager runs in Docker on [MANAGER-HOST]. |
+| SSH from [AGENT-HOST] to [MANAGER-HOST] reset repeatedly | Used direct keyboard and Docker access instead; SSH was not required for the checkpoint. |
 | Rule fired but dashboard showed nothing | `_cat/indices/wazuh-alerts-*` returned empty while Filebeat-to-Indexer ingestion was stalled. It recovered after a short wait; the root cause was not determined. |
 | `docker exec -it ... > file` produced an empty file | Dropped `-t`; TTY allocation can corrupt redirected output. Use `docker exec -i` or plain `docker exec` for output capture. |
-| OpenSSH was installed on ubuntu-agent as a side task | It was not required for the checkpoint but later served as the remote source for the first confirmed firing. |
+| OpenSSH was installed on [AGENT-HOST] as a side task | It was not required for the checkpoint but later served as the remote source for the first confirmed firing. |
 
 ## 9. Lessons Learned
 

@@ -16,7 +16,7 @@ Wazuh misconfiguration in the wild.
 ## Environment
 
 - Wazuh version: 4.9.0 (single-node Docker)
-- New password: 32-character base64 (`openssl rand -base64 24`)
+- New password: [REDACTED; keep generated value in password manager]
 - Password storage: Vaultwarden (Project #3)
 - Security config pushed via: `securityadmin.sh` inside the Indexer container
 

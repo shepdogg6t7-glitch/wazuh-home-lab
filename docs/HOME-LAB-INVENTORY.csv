@@ -1,0 +1,17 @@
+Category,Name,Type,Make/Model,OS/Platform,Hostname,IPAddress,Role,Version,Status,Owner,Location,Backup,Notes
+Host,Windows host,Physical,Lenovo Yoga 9,Windows 11,,[LAN-IP],Docker and WSL host,,Active,[Owner],,[External drive],"16 GB RAM; existing hardware"
+Platform,Ubuntu WSL,VM/WSL,Ubuntu 22.04,Ubuntu 22.04,Ubuntu-22.04,[WSL-IP],Container host,,Active,[Owner],Local disk,No,"12 GB RAM cap; 4 GB swap"
+Container runtime,Docker Desktop,Application,Docker Desktop,Docker Desktop 29.8.0,,,Container runtime,29.8.0,Active,[Owner],Windows host,No,"WSL integration enabled"
+Container runtime,Docker Compose,Application,Docker Compose plugin,Docker Compose v5.5.1,,,Stack orchestration,5.5.1,Active,[Owner],Ubuntu WSL,No,"single-node compose stack"
+Service,Wazuh Manager,Container,Wazuh 4.9.0,Wazuh 4.9.0,single-node-wazuh.manager-1,[MANAGER-IP],Event intake and analysis,4.9.0,Active,[Owner],Docker volume,Yes,"TCP 1514 and 1515"
+Service,Wazuh Indexer,Container,Wazuh 4.9.0,OpenSearch/Wazuh 4.9.0,single-node-wazuh.indexer-1,[INTERNAL-IP],Search and event storage,4.9.0,Active,[Owner],Docker volume,Yes,"Persistent Docker volume"
+Service,Wazuh Dashboard,Container,Wazuh 4.9.0,Wazuh 4.9.0,single-node-wazuh.dashboard-1,[DASHBOARD-IP],SIEM interface,4.9.0,Active,[Owner],Docker volume,Yes,"HTTPS access; lab-only"
+Endpoint,Ubuntu agent,Endpoint,Ubuntu,Ubuntu 22.04.5 LTS,[ENDPOINT-HOST],[ENDPOINT-IP],Monitored security endpoint,4.9.0-1,Active,[Owner],LAN,No,"Wazuh agent package held"
+Storage,External backup drive,External storage,WD My Passport 2 TB,NTFS,,G:,Backup target,,"Active",[Owner],USB external,Primary,"30-day retention"
+Script,Backup script,Script,Shell,Linux/WSL,,,Backup automation,,Active,[Owner],scripts/backup-wazuh.sh,Yes,"Excludes wazuh_queue"
+Script,Threat intel fetch,Script,Shell,Linux/WSL,,,Threat intelligence fetch,,Active,[Owner],scripts/threat-intel-fetch.sh,Yes,[Notes]
+Script,Threat intel load,Script,Shell,Linux/WSL,,,Threat intelligence load,,Active,[Owner],scripts/threat-intel-load.sh,Yes,[Notes]
+Host,Yoga 9,Physical,Lenovo Yoga 9 2-in-1 14IMH9,Windows 11 Pro build 26300,,[Not checked],Daily laptop and administration,"Intel Core Ultra 7 155H; 16 cores/22 threads; 16 GB LPDDR5; 1 TB Samsung NVMe; Intel Arc and AI Boost",Active,[Owner],,No,"DisplayLink entries are USB display adapters; hostname and IP not checked"
+Host,Agent G-575,Physical,Lenovo G575,Ubuntu 22.04.5 LTS,[WAZUH-HOST],[WAZUH-IP],Wazuh monitoring and recording,"AMD E-350 1.6 GHz; 2 cores/2 threads; 16 GB DDR3L installed; about 15 GB usable; Samsung 870 EVO 1 TB SSD",Active,[Owner],,No,"About 10 GB available and no swap in use at time of report; HL-DT-ST DVD writer GT33N; 172.x Docker addresses excluded"
+Host,[PROXMOX-HOST],Physical,Alienware M17x R3,Proxmox VE,[PROXMOX-HOST],[PROXMOX-IP],Proxmox hypervisor,"Intel Core i7-2670QM 2.2 GHz; 4 cores/8 threads; 8 GB RAM; 94 GB system and 293 GB socstorage",Active,[Owner],,No,"Hosts practice VMs"
+VM,VM 100,Virtual machine,,Ubuntu Server,,[Not recorded],Practice machine,"4 GB RAM; 32 GB disk",Active,[Owner],[PROXMOX-HOST],No,"Configured to start on host boot"
