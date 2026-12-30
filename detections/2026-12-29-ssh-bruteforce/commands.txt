@@ -1,0 +1,4 @@
+# Run from WSL (source 192.168.0.168) against VM 100 (192.168.0.248)
+for i in $(seq 1 20); do
+  sshpass -p wrongpass ssh -o StrictHostKeyChecking=no -o ConnectTimeout=2 soc-n-glitch@192.168.0.248
+done
